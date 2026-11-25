@@ -1,0 +1,5 @@
+- insert:
+    - id: ncl-main
+      name: "@xyb-community/ncl-workbench"
+      config:
+        root: !!js dshHomePath('ncl')

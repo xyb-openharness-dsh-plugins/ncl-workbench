@@ -1,0 +1,18 @@
+{
+  "packageName": "@xyb-community/ncl-workbench",
+  "title": "神经元蜡样脂褐质沉积症患者工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/ncl-workbench",
+  "description": "神经元蜡样脂褐质沉积症（NCL / Batten Disease · 罕见病 #55）专科全流程工作台",
+  "slug": "ncl-workbench",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "神经元蜡样脂褐质沉积症患儿家长、神经内科/儿科/眼科罕见病医生",
+  "scenario": "CLN2运动语言评分与TPP1酶活性追踪、Ommaya脑室囊ICV酶替代治疗与感染监护、肌阵挛发作频次与OCT视网膜厚度监测、真实世界临床试验匹配",
+  "coreFlow": [
+    "进入看板查看当前档案、Ommaya脑室囊无菌监护预警与抗肌阵挛用药禁忌",
+    "录入TPP1酶活性、CLN2运动语言评分、每周肌阵挛次数与OCT黄斑厚度",
+    "在一图秀中对照ICV酶替代/抗癫痫泳道与功能评分趋势",
+    "在临床研究模块匹配真实试验"
+  ],
+  "completion": "输出标准化指标趋势、3D 翻转卡、一图秀多指标图表与试验推荐"
+}
