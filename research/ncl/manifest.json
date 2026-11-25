@@ -1,0 +1,55 @@
+{
+  "disease": "Neuronal Ceroid Lipofuscinosis",
+  "diseaseZh": "神经元蜡样脂褐质沉积症",
+  "source": "ClinicalTrials.gov API v2",
+  "snapshotDate": "2026-11-25",
+  "retrievedAt": "2026-11-25T12:50:47.663Z",
+  "recordCount": 60,
+  "dbCount": 60,
+  "sourceStatusRows": 5,
+  "queries": [
+    {
+      "query": "Neuronal Ceroid Lipofuscinosis",
+      "source_id": "ctgov-ncl",
+      "state": "ok",
+      "total_count": 55,
+      "fetched_count": 55
+    },
+    {
+      "query": "Batten Disease",
+      "source_id": "ctgov-batten",
+      "state": "ok",
+      "total_count": 52,
+      "fetched_count": 52
+    },
+    {
+      "query": "Cerliponase alfa",
+      "source_id": "ctgov-cerliponase",
+      "state": "ok",
+      "total_count": 7,
+      "fetched_count": 7
+    },
+    {
+      "query": "CLN2",
+      "source_id": "ctgov-cln2",
+      "state": "ok",
+      "total_count": 19,
+      "fetched_count": 19
+    },
+    {
+      "query": "CLN3",
+      "source_id": "ctgov-cln3",
+      "state": "ok",
+      "total_count": 46,
+      "fetched_count": 46
+    }
+  ],
+  "files": {
+    "trials.jsonl": {
+      "sha256": "c4b2fe7caf6ddbbce0fe9530f6ba8165e74ded1058dbf07b8141c6634a5398f4"
+    },
+    "trials.sqlite": {
+      "sha256": "3436760ab9d0faf6f3cde28099258c92ebc001b445803941061692a461c14fe2"
+    }
+  }
+}

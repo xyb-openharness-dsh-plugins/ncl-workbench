@@ -4,6 +4,38 @@
 
 这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
 
+## 疾病概要
+
+### 1. 定义与临床特征
+神经元蜡样脂褐质沉积症（Neuronal Ceroid Lipofuscinoses, NCL / Batten Disease · ICD-11: 5C56.1 · 罕见病 #55）是一组由溶酶体相关基因突变导致的常染色体隐性遗传神经退行性病变，特征为自体荧光脂褐质在神经元及网状内皮组织溶酶体内进行性异常蓄积，引发神经元凋亡、大脑与小脑皮质萎缩及视网膜感光细胞变性。最常见且具靶向酶替代治疗的是晚期婴儿型（CLN2 型，TPP1 基因突变），表现为难治性肌阵挛癫痫、共济失调与语言运动倒退；青少年型（CLN3 型，常见 1.02kb 缺失）以进行性视网膜变性致盲伴认知退化为特征。
+
+### 2. 医学资料规范和指南情况
+对齐国际抗癫痫联盟（ILAE）、国际 NCL 协作组织（NCL International Consortium）临床指南、中华医学会儿科学分会神经学组《儿童神经元蜡样脂褐质沉积症诊治专家共识》、WHO ICD-11（5C56.1）及 NCI CTCAE v5.0 不良反应对照表。所有数值解读、酶学活性、CLN2 临床评分与处方调整均归神经罕见病专科主诊医生。
+
+### 3. 目前治疗全景概要
+覆盖脑室内酶替代治疗（塞利培酶 α Cerliponase alfa 每两周经外科植入的 Ommaya 脑室囊输注 300mg ICV）、抗肌阵挛对症用药管理（广谱选用丙戊酸钠、左乙拉西坦、氯巴占；严禁或慎用卡马西平/奥卡西平/苯妥英钠/拉莫三嗪等加重肌阵挛的钠通道阻滞剂）、眼科黄斑中心凹 OCT 视网膜随访与吞咽/胃造瘘支持。已通过 ClinicalTrials.gov API v2 实采去重 60 条 NCL 活动登记研究（research/ncl/，快照日期 2026-11-25），粗筛严格排除健康人群与预防性疫苗试验（判「硬性条件不满足」pct: 0）。
+
+### 4. 发展趋势
+面向 4 组 8 项核心指标（TPP1_ENZYME_ACTIVITY、CLN2_ML_SCORE、MYOCLONIC_SEIZURE_WEEK、PLASMA_NFL_PG、OCT_FOVEAL_THICKNESS_UM、CSF_WBC_COUNT、RESTING_HR_TEMP_IDX、MYOCLONUS_ATAXIA_GRADE［离散节点］）的全周期管理，追踪 AAV 脑内/鞘内基因治疗与玻璃体腔内酶替代临床进展，结合私密记录三出口隔离（看板摘要 / 就诊导出 / AI 对话草稿）保护患儿家庭隐私。
+
+---
+
+## 界面实渲截图墙（v0.1.0 · 1280×860 @2x）
+
+| 1. 档案 A 看板（诺诺 4 岁半 · CLN2 塞利培酶 α 随访） | 2. 4 组 8 项 194px 定高 3D 翻转指标卡 |
+| :---: | :---: |
+| ![档案 A 看板](docs/shots/v0.1/01-dashboard-overview.png) | ![3D 翻转指标卡](docs/shots/v0.1/02-metrics-cards-flip.png) |
+| **3. 一图秀（多指标平滑曲线+离散节点+顶部治疗泳道）** | **4. Ommaya 脑室囊每两周输注塞利培酶 α 随访** |
+| ![多指标一图秀](docs/shots/v0.1/03-timeline-chart.png) | ![脑室内酶替代治疗](docs/shots/v0.1/04-treatment-icv-ommaya.png) |
+| **5. 抗肌阵挛发作记录与钠通道阻滞剂用药禁忌警示** | **6. 视网膜黄斑中心凹 OCT 与低视力照护** |
+| ![肌阵挛与用药禁忌](docs/shots/v0.1/05-care-myoclonus-contra.png) | ![视网膜与生活照护](docs/shots/v0.1/06-care-swallow-safety.png) |
+| **7. 35 号临床研究三要素粗筛匹配（分母行与硬性排除）** | **8. 问医生就诊准备清单与病程速览** |
+| ![临床研究粗筛匹配](docs/shots/v0.1/07-trials-match.png) | ![问医生复诊准备](docs/shots/v0.1/08-visits-prep.png) |
+| **9. 照护心路私密记录三出口代码级隔离** | **10. 档案 B 切换（小航 11 岁 · CLN3 Batten 青少年型）** |
+| ![照护心路私密隔离](docs/shots/v0.1/09-visits-feelings.png) | ![档案 B 小航看板](docs/shots/v0.1/10-profile-b-overview.png) |
+
+---
+
 ## 开发顺序
 
 先共创SPEC和候选数据关系，再交付HTML交互工作台；由用户确认对应版本/模块后，复核SCHEMA/API并实现生产功能。确认记录见docs/PROTOTYPE-REVIEW.md；模型不依赖前端Tab/流程。模板骨架不是业务已确认。
